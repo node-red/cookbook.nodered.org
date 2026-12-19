@@ -40,3 +40,12 @@ doing so does require a restart of Node-RED to pickup changes to the environment
 You can also use MQTT wildcards, `+` for a single topic level or `#` for multiple. This allows
 you to receive multiple topics with a single node. The messages will be sent from
 the node with `msg.topic` set to the actual topic received.
+
+When several MQTT Input nodes share a broker configuration, their subscriptions
+use the same client connection. Overlapping filters such as `#` and
+`sensors/temperature` can cause a publication to be delivered more than once
+to matching inputs, depending on the broker and subscription settings. This
+can also happen when the inputs are on different flow tabs. If a wildcard
+input is only for monitoring, use a separate broker configuration with a
+distinct client ID to isolate its connection. Do not rely on the topic alone
+to distinguish a repeated delivery from a new publication.
