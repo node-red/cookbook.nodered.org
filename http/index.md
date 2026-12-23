@@ -1,6 +1,5 @@
 ---
-layout: index
-title: HTTP recipes
+layout: redirect
+title: "HTTP recipes"
+redirect_to: /cookbook/#http-endpoints
 ---
-
-{% include indexes/http.md %}

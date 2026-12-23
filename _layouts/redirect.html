@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+{%- comment -%}
+The Cookbook has moved to https://nodered.org/cookbook/. GitHub Pages can't
+send HTTP redirects, so every old page is built with this layout instead: an
+immediate meta refresh, a canonical link to the new page and noindex, which
+search engines treat much like a permanent redirect.
+
+The script also keeps the #hash, so links to a heading still land on it. Two
+sections of the old index were renamed on the new one.
+{%- endcomment -%}
+{%- assign target = page.redirect_to | prepend: "https://nodered.org" -%}
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{{ page.title | default: "Node-RED Cookbook" | escape }} has moved</title>
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="{{ target }}">
+  <meta http-equiv="refresh" content="0; url={{ target }}">
+  <script>
+    (function () {
+      var target = {{ target | jsonify }};
+      var renamed = { "flow-control": "controlling-flows", "working-with-data-formats": "data-formats" };
+      var hash = location.hash.slice(1);
+      if (hash) target = target.split("#")[0] + "#" + (renamed[hash] || hash);
+      location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <p>The Node-RED Cookbook has moved to
+    <a href="{{ target }}">{{ target | remove_first: "https://" }}</a>.</p>
+</body>
+</html>
