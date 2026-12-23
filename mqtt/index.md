@@ -1,6 +1,5 @@
 ---
-layout: index
-title: MQTT Recipes
+layout: redirect
+title: "MQTT Recipes"
+redirect_to: /cookbook/#mqtt
 ---
-
-{% include indexes/mqtt.md %}

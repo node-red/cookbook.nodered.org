@@ -1,6 +1,5 @@
 ---
-layout: index
-title: Basic recipes
+layout: redirect
+title: "Basic recipes"
+redirect_to: /cookbook/
 ---
-
-{% include indexes/basic.md %}

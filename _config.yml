@@ -1,2 +1,4 @@
 name: Node-RED
 markdown: kramdown
+exclude:
+  - check-redirects.mjs
